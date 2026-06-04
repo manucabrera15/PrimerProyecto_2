@@ -1,2 +1,1 @@
-
-Diagrama UML en archivo docs
+![Diagrama](docs/DiagramaUML.png)
