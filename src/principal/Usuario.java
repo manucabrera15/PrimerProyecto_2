@@ -7,78 +7,49 @@ public class Usuario {
     static Scanner seleccion = new Scanner(System.in);
 
     public static void main(String[] args) {
-        String nombre = "";
-        String email = "";
-        String contraseña = "";
-        String paisDeNacimiento = "";
+    }
 
-        System.out.println("Menú");
-        System.out.println("1-Registro");
-        System.out.println("2-Login");
+    private String nombre;
+    private String email;
+    private String contraseña;
+    private String paisDeNacimiento;
 
-        int opcion = seleccion.nextInt();
-        seleccion.nextLine();
+    public Usuario(String nombre, String email, String contraseña, String paisDeNacimiento) {
+        this.nombre = nombre;
+        this.email = email;
+        this.contraseña = contraseña;
+        this.paisDeNacimiento = paisDeNacimiento;
+    }
 
-        //Registro
+    public String getNombre(){
+        return nombre;
+    }
 
-        if (opcion == 1) {
-            System.out.println("Registro");
+    public void setNombre(String nombre){
+        this.nombre = nombre;
+    }
 
-            System.out.print("nombre ");
-            nombre = seleccion.nextLine();
+    public String getEmail(){
+        return email;
+    }
+    public void setEmail(String email){
+        this.email = email;
+    }
+    public String getContraseña(){
+        return contraseña;
+    }
+    public void setContraseña(String contraseña){
+        this.contraseña = contraseña;
+    }
+    public String getPaisDeNacimiento(){
+        return paisDeNacimiento;
+    }
+    public void setPaisDeNacimiento(String paisDeNacimiento){
+        this.paisDeNacimiento = paisDeNacimiento;
+    }
+}
 
-            System.out.print("email ");
-            email = seleccion.nextLine();
 
-            System.out.print("contraseña ");
-            contraseña = seleccion.nextLine();
-
-            System.out.print("paisDeNacimiento ");
-            paisDeNacimiento = seleccion.nextLine();
-
-            System.out.println("Usuario registrado correctamente");
-
-            System.out.println("Inicio de sesion");
-
-            System.out.print("Ingrese email: ");
-            String emailIngresado = seleccion.nextLine();
-
-            System.out.print("Ingrese contraseña: ");
-            String contraseñaIngresada = seleccion.nextLine();
-
-            if (emailIngresado.equals(email)
-                    && contraseñaIngresada.equals(contraseña)) {
-
-                System.out.println("Login exitoso");
-
-            } else {
-
-                System.out.println("Credenciales incorrectas");
-            }
-
-        }
-
-            //Login
-        else if (opcion == 2) {
-            System.out.println("Inicio de sesion");
-
-            System.out.print("Ingrese email: ");
-            String emailIngresado = seleccion.nextLine();
-
-            System.out.print("Ingrese contraseña: ");
-            String contraseñaIngresada = seleccion.nextLine();
-
-            if (emailIngresado.equals(email)
-                    && contraseñaIngresada.equals(contraseña)){
-
-                System.out.println("Login exitoso");
-            } else System.out.println("Credenciales incorrectas");
-        }
-
-         else System.out.println("Opcion invalida");
-
-        }
-            }
 
 
 
