@@ -2,12 +2,7 @@ package principal;
 
 import java.util.Scanner;
 
-public class Usuario {
-
-    static Scanner seleccion = new Scanner(System.in);
-
-    public static void main(String[] args) {
-    }
+public abstract class Usuario {
 
     private String nombre;
     private String email;
@@ -20,6 +15,7 @@ public class Usuario {
         this.contraseña = contraseña;
         this.paisDeNacimiento = paisDeNacimiento;
     }
+    public abstract String getTipoUsuario();
 
     public String getNombre(){
         return nombre;

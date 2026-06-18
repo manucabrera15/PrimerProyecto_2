@@ -8,6 +8,12 @@ public class Tester extends Usuario{
         super(nombre, email, contraseña, paisDeNacimiento);
         this.rol = rol;
     }
+
+    @Override
+    public String getTipoUsuario() {
+        return "Tester";
+    }
+
     public String getRol() {
         return rol;
     }
@@ -16,4 +22,3 @@ public class Tester extends Usuario{
         this.rol = rol;
     }
 }
-

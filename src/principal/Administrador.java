@@ -9,6 +9,12 @@ public class Administrador extends Usuario{
         super(nombre, email, contraseña, paisDeNacimiento);
         this.tipo=tipo;
     }
+
+    @Override
+    public String getTipoUsuario() {
+        return "Administrador";
+    }
+
     public String getTipo() {
         return tipo;
     }

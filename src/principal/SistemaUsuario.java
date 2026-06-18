@@ -1,65 +1,89 @@
 package principal;
-
+import java.util.ArrayList;
+import java.util.List;
 public class SistemaUsuario {
 
-    private Usuario[] usuarios;
-    private int cantidad;
+    private List<Usuario> usuarios;
 
     public SistemaUsuario() {
 
-        usuarios = new Usuario[10];
-        cantidad = 0;
+        usuarios = new ArrayList<>();
 
-        usuarios[cantidad++] =
-                new Administrador(
+
+        usuarios.add(new Administrador
+                (
                         "Juan",
                         "admin@gmail.com",
                         "1234",
                         "Uruguay",
-                        "Administrador general"
-                );
+                        "Administrador general")
+        );
 
-        usuarios[cantidad++] =
+        usuarios.add(
                 new Tester(
                         "Ana",
                         "tester@gmail.com",
                         "5678",
                         "Argentina",
                         "Tester junior"
-                );
+                )
+        );
     }
-        public boolean login (String email, String contraseña){
 
-            for (int i = 0; i < cantidad; i++) {
+    public boolean login(String email, String contraseña) {
 
-                if (usuarios[i].getEmail().equals(email)
-                        && usuarios[i].getContraseña().equals(contraseña)) {
+        for (Usuario usuario : usuarios) {
 
-                    return true;
-                }
-            }
+            if (usuario.getEmail().equals(email)
+                    && usuario.getContraseña().equals(contraseña)) {
 
-            return false;
-        }
-
-        public void registrarUsuario (Usuario Usuario){
-
-            if (cantidad < usuarios.length) {
-                usuarios[cantidad++] = Usuario;
+                return true;
             }
         }
+
+        return false;
+    }
+
+    public boolean registrarUsuario(Usuario usuario) {
+
+        for (Usuario u : usuarios) {
+
+            if (u.getEmail().equals(usuario.getEmail())) {
+                return false;
+            }
+        }
+
+        usuarios.add(usuario);
+        return true;
+    }
+
+    public Usuario buscarUsuario(String email) {
+
+        for (Usuario usuario : usuarios) {
+
+            if (usuario.getEmail().equalsIgnoreCase(email)) {
+                return usuario;
+            }
+        }
+
+        return null;
+    }
+
     public void mostrarUsuarios() {
 
         System.out.println("Usuarios registrados:");
 
-        for (int i = 0; i < cantidad; i++) {
+        for (Usuario usuario : usuarios) {
+
             System.out.println(
-                    usuarios[i].getNombre() +
-                            " - " +
-                            usuarios[i].getEmail()
+                    usuario.getNombre()
+                            + " - "
+                            + usuario.getEmail()
+                            + " - "
+                            + usuario.getTipoUsuario()
             );
         }
-    }
-    }
 
+        }
+    }
 
