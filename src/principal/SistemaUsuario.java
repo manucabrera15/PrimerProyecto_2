@@ -1,55 +1,74 @@
 package principal;
 import java.util.ArrayList;
 import java.util.List;
+
 public class SistemaUsuario {
+
+    private static SistemaUsuario instancia;
 
     private List<Usuario> usuarios;
 
-    public SistemaUsuario() {
+
+
+    private SistemaUsuario() {
 
         usuarios = new ArrayList<>();
 
-
-        usuarios.add(new Administrador
-                (
-                        "Juan",
-                        "admin@gmail.com",
-                        "1234",
-                        "Uruguay",
-                        "Administrador general")
+        usuarios.add(new Administrador(
+                "Juan",
+                "admin@gmail.com",
+                "1234",
+                "Uruguay",
+                "Administrador general")
         );
 
-        usuarios.add(
-                new Tester(
-                        "Ana",
-                        "tester@gmail.com",
-                        "5678",
-                        "Argentina",
-                        "Tester junior"
-                )
+        usuarios.add(new Tester(
+                "Ana",
+                "tester@gmail.com",
+                "5678",
+                "Argentina",
+                "Tester junior")
         );
     }
 
-    public boolean login(String email, String contraseña) {
+
+
+    public static SistemaUsuario getInstancia() {
+
+        if (instancia == null) {
+
+            instancia = new SistemaUsuario();
+
+        }
+
+        return instancia;
+    }
+
+
+
+
+    public Usuario login(String email, String contraseña) {
 
         for (Usuario usuario : usuarios) {
 
             if (usuario.getEmail().equals(email)
                     && usuario.getContraseña().equals(contraseña)) {
 
-                return true;
+                return usuario;
             }
         }
 
-        return false;
+        return null;
     }
 
-    public boolean registrarUsuario(Usuario usuario) {
+    public boolean registrarUsuario(Usuario usuario) throws EmailDuplicadoException {
 
         for (Usuario u : usuarios) {
 
             if (u.getEmail().equals(usuario.getEmail())) {
-                return false;
+
+                throw new EmailDuplicadoException(
+                        "Ya existe un usuario con ese email");
             }
         }
 
