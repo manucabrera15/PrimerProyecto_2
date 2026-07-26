@@ -1,76 +1,82 @@
-                          <<abstract>>
-                           Usuario
-------------------------------------------------
-- nombre : String
-- email : String
-- contraseña : String
-- paisDeNacimiento : String
-------------------------------------------------
-+ getNombre() : String
-+ getEmail() : String
-+ getContraseña() : String
-+ getPaisDeNacimiento() : String
-+ getTipoUsuario() : String
-------------------------------------------------
-              ^                         ^
-              |                         |
-              |                         |
-      Administrador                 Tester
--------------------------     -------------------------
-- tipo : String              - rol : String
--------------------------     -------------------------
-+ getTipo() : String         + getRol() : String
-+ getTipoUsuario()           + getTipoUsuario()
-
-
-                    SistemaUsuario
-------------------------------------------------
-- instancia : SistemaUsuario
-- usuarios : List<Usuario>
-------------------------------------------------
-- SistemaUsuario()
-+ getInstancia() : SistemaUsuario
-+ login(email, contraseña) : Usuario
-+ registrarUsuario(usuario) : boolean
-+ buscarUsuario(email) : Usuario
-+ mostrarUsuarios() : void
-------------------------------------------------
-                 |
-                 |
-                 | administra
-                 |
-                 *
-              Usuario
-
-
-                 Main
-------------------------------------------------
-+ main(args : String[]) : void
-+ mostrarMenu(usuarioLogueado : Usuario) : void
-+ registrarUsuario() : void
-+ login() : Usuario
-+ buscarUsuario() : void
-------------------------------------------------
-                 |
-                 |
-                 | utiliza
-                 |
-                 v
-          SistemaUsuario
+                    ## Diagrama UML
 
 
 
-          EmailDuplicadoException
-------------------------------------------------
-<<Exception>>
-------------------------------------------------
-+ EmailDuplicadoException(mensaje : String)
-------------------------------------------------
+```mermaid
+classDiagram
+
+class Usuario {
+    <<abstract>>
+    -String nombre
+    -String apellido
+    -String email
+    -String contraseña
+    -String paisDeNacimiento
+
+    +getNombre() String
+    +getApellido() String
+    +getEmail() String
+    +getContraseña() String
+    +getPaisDeNacimiento() String
+    +getTipoUsuario() String
+}
+
+class Administrador {
+    -String tipo
+
+    +getTipo() String
+    +getTipoUsuario() String
+}
+
+class Tester {
+    -String rol
+
+    +getRol() String
+    +setRol(String rol) void
+    +getTipoUsuario() String
+}
+
+class SistemaUsuario {
+    -SistemaUsuario instancia
+    -List usuarios
+
+    -SistemaUsuario()
+
+    +getInstancia() SistemaUsuario
+    +login(String email, String contraseña) Usuario
+    +registrarUsuario(Usuario usuario) void
+    +buscarUsuario(String email) Usuario
+    +mostrarUsuarios() void
+}
+
+class Main {
+    +main(String[] args) void
+    +mostrarMenu(Usuario usuarioLogueado) void
+    +registrarUsuario() void
+    +altaTester() void
+    +login() Usuario
+    +buscarUsuario() void
+}
+
+class EmailDuplicadoException {
+    +EmailDuplicadoException(String mensaje)
+}
+
+class DatosInvalidosException {
+    +DatosInvalidosException(String mensaje)
+}
 
 
-          DatosInvalidosException
-------------------------------------------------
-<<Exception>>
-------------------------------------------------
-+ DatosInvalidosException(mensaje : String)
-------------------------------------------------
+Usuario <|-- Administrador
+Usuario <|-- Tester
+
+SistemaUsuario "1" --> "*" Usuario : administra
+
+Main --> SistemaUsuario : utiliza
+
+SistemaUsuario ..> EmailDuplicadoException : usa
+
+Main ..> DatosInvalidosException : captura
+
+Main ..> EmailDuplicadoException : captura
+```

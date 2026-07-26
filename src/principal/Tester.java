@@ -2,11 +2,11 @@ package principal;
 
 public class Tester extends Usuario{
 
-    private String rol;
+    private String nivel;
 
-    public Tester(String nombre, String email, String contraseña, String paisDeNacimiento, String rol) {
-        super(nombre, email, contraseña, paisDeNacimiento);
-        this.rol = rol;
+    public Tester(String nombre, String apellido, String email, String contraseña, String paisDeNacimiento, String nivel) {
+        super(nombre, apellido, email, contraseña, paisDeNacimiento);
+        this.nivel = nivel;
     }
 
     @Override
@@ -14,11 +14,11 @@ public class Tester extends Usuario{
         return "Tester";
     }
 
-    public String getRol() {
-        return rol;
+    public String getNivel() {
+        return nivel;
     }
 
-    public void setRol(String rol) {
-        this.rol = rol;
+    public void setNivel(String nivel) {
+        this.nivel = nivel;
     }
 }

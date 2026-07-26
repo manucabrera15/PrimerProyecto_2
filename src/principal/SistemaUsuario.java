@@ -9,28 +9,28 @@ public class SistemaUsuario {
     private List<Usuario> usuarios;
 
 
-
     private SistemaUsuario() {
 
         usuarios = new ArrayList<>();
 
         usuarios.add(new Administrador(
                 "Juan",
-                "admin@gmail.com",
-                "1234",
+                "Rodriguez",
+                "juan@gmail.com",
+                "123456",
                 "Uruguay",
-                "Administrador general")
-        );
+                "Administrador general"
+        ));
 
         usuarios.add(new Tester(
                 "Ana",
+                "Gomez",
                 "tester@gmail.com",
-                "5678",
+                "567890",
                 "Argentina",
-                "Tester junior")
-        );
+                 "junior"
+        ));
     }
-
 
 
     public static SistemaUsuario getInstancia() {
@@ -43,8 +43,6 @@ public class SistemaUsuario {
 
         return instancia;
     }
-
-
 
 
     public Usuario login(String email, String contraseña) {
@@ -76,6 +74,7 @@ public class SistemaUsuario {
         return true;
     }
 
+
     public Usuario buscarUsuario(String email) {
 
         for (Usuario usuario : usuarios) {
@@ -92,17 +91,29 @@ public class SistemaUsuario {
 
         System.out.println("Usuarios registrados:");
 
-        for (Usuario usuario : usuarios) {
+            for (Usuario usuario : usuarios) {
 
-            System.out.println(
-                    usuario.getNombre()
-                            + " - "
-                            + usuario.getEmail()
-                            + " - "
-                            + usuario.getTipoUsuario()
-            );
-        }
+                String tipo = usuario.getTipoUsuario();
 
+
+                if (usuario instanceof Tester) {
+
+                    Tester tester = (Tester) usuario;
+
+                    tipo = "Tester " + tester.getNivel();
+                }
+
+
+                System.out.println(
+                        usuario.getNombre()
+                                + " - "
+                                + usuario.getApellido()
+                                + " - "
+                                + usuario.getEmail()
+                                + " - "
+                                + tipo
+                );
+            }
         }
     }
 
